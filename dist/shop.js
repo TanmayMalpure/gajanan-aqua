@@ -1,68 +1,5 @@
 "use strict";
 
-const products = {
-  ro: {
-    name: "RO water purifiers",
-    category: "Water purifiers",
-    description: "Reverse osmosis is one option to consider when a water test shows elevated dissolved solids. The right treatment depends on what is in your water.",
-    questions: [
-      "Is this model suitable for my water source and test results?",
-      "What storage capacity and installation space does it need?",
-      "How much do replacement filters cost?"
-    ]
-  },
-  uv: {
-    name: "UV and UF purifiers",
-    category: "Water purifiers",
-    description: "UV and UF use different technologies. A water test can help you work out which type of treatment you need.",
-    questions: [
-      "Which type is suitable for my water test results?",
-      "Does the model need a power supply or a minimum water pressure?",
-      "What routine maintenance should I plan for?"
-    ]
-  },
-  mixer: {
-    name: "Mixer grinders",
-    category: "Kitchen appliances",
-    description: "Think about what you make most often, from dry spice mixes to wet pastes and batters. Jar capacity and blade design vary by model.",
-    questions: [
-      "Which jars and blades come with this model?",
-      "What batch size is each jar designed for?",
-      "Are spare jars and blades available?"
-    ]
-  },
-  "air-fryer": {
-    name: "Air fryers",
-    category: "Kitchen appliances",
-    description: "Compare basket size, available counter space and how easily the parts can be cleaned.",
-    questions: [
-      "What is the usable basket capacity?",
-      "How much clearance does it need on the counter?",
-      "Which parts can be removed for cleaning?"
-    ]
-  },
-  "washing-machine": {
-    name: "Washing machines",
-    category: "Home appliances",
-    description: "Choose a capacity for your typical load and check whether a top-loading or front-loading design fits the available space.",
-    questions: [
-      "What are the dimensions, including space for the door or lid?",
-      "What power, water inlet and drainage connections does it need?",
-      "Which wash cycles and warranty terms come with it?"
-    ]
-  },
-  fridge: {
-    name: "Refrigerators",
-    category: "Home appliances",
-    description: "Compare the fridge and freezer compartments for the way you store food. Check how much space the doors need to open.",
-    questions: [
-      "What are the usable fridge and freezer capacities?",
-      "How much ventilation space does the model need?",
-      "What is the model's energy rating?"
-    ]
-  }
-};
-
 const menuToggle = document.querySelector(".menu-toggle");
 const navigation = document.querySelector("#main-navigation");
 
@@ -86,27 +23,42 @@ document.addEventListener("keydown", (event) => {
   }
 });
 
-const filterButtons = document.querySelectorAll("[data-filter]");
+const products = new Map();
+const categoryGroups = new Map();
 const cards = document.querySelectorAll(".product-card");
+const filters = document.querySelectorAll("[data-filter]");
+const search = document.querySelector("#product-search");
 const filterStatus = document.querySelector("#filter-status");
+const resetFilters = document.querySelector(".reset-filters");
+const emptyCatalog = document.querySelector(".catalog-empty");
+let selectedCategory = "";
 
-filterButtons.forEach((button) => {
-  button.addEventListener("click", () => {
-    const filter = button.dataset.filter;
+function normalizeSearch(value) {
+  return value.normalize("NFD").replace(/\p{M}/gu, "").toLowerCase().split(/[^a-z0-9]+/).filter(Boolean);
+}
 
-    filterButtons.forEach((item) => {
-      item.setAttribute("aria-pressed", String(item === button));
-    });
+function updateCatalog() {
+  const terms = normalizeSearch(search.value);
+  let visibleCount = 0;
 
-    let count = 0;
-    cards.forEach((card) => {
-      card.hidden = filter !== "all" && card.dataset.category !== filter;
-      if (!card.hidden) count += 1;
-    });
+  for (const product of products.values()) {
+    const inCategory = !selectedCategory || product.category === selectedCategory;
+    product.card.hidden = !inCategory || !terms.every((term) => product.searchable.includes(term));
+    if (!product.card.hidden) visibleCount += 1;
+  }
 
-    filterStatus.textContent = `Showing ${count} product categories.`;
+  filterStatus.textContent = `${visibleCount} ${visibleCount === 1 ? "product" : "products"}`;
+  resetFilters.hidden = !selectedCategory && search.value === "";
+  emptyCatalog.hidden = visibleCount !== 0;
+}
+
+function selectCategory(category) {
+  selectedCategory = category;
+  filters.forEach((button) => {
+    button.setAttribute("aria-pressed", String(button.dataset.filter === selectedCategory));
   });
-});
+  updateCatalog();
+}
 
 const productDialog = document.querySelector("#product-dialog");
 const productTitle = document.querySelector("#product-dialog-title");
@@ -116,40 +68,72 @@ const productDescription = document.querySelector("#product-dialog-description")
 const productQuestions = document.querySelector("#product-dialog-list");
 const productEnquiry = document.querySelector("#product-enquiry");
 
-document.querySelectorAll("[data-product]").forEach((button) => {
-  const productId = button.dataset.product;
-  const product = products[productId];
-  const cardPrice = button.closest(".product-card").querySelector(".product-price");
-  button.setAttribute("aria-label", `View details for ${product.name}`);
-
-  button.addEventListener("click", () => {
-    productTitle.textContent = product.name;
-    productCategory.textContent = product.category;
-    productPrice.textContent = cardPrice.textContent;
-    productPrice.classList.toggle("price-on-request", cardPrice.classList.contains("price-on-request"));
-    productDescription.textContent = product.description;
-    productQuestions.replaceChildren(...product.questions.map((question) => {
-      const item = document.createElement("li");
-      item.textContent = question;
-      return item;
-    }));
-
-    productEnquiry.dataset.selection = productId;
-    productDialog.showModal();
-  });
-});
-
 const enquiryDialog = document.querySelector("#enquiry-dialog");
 const form = document.querySelector("#enquiry-form");
 const categorySelect = document.querySelector("#enquiry-product");
 const questionInput = document.querySelector("#enquiry-question");
 const messagePreview = document.querySelector("#enquiry-preview");
 
+filters.forEach((button) => {
+  const group = document.createElement("optgroup");
+  group.label = button.querySelector("strong").textContent;
+  categoryGroups.set(button.dataset.filter, group);
+  categorySelect.append(group);
+
+  button.addEventListener("click", () => {
+    selectCategory(selectedCategory === button.dataset.filter ? "" : button.dataset.filter);
+  });
+});
+
+cards.forEach((card) => {
+  const { product: id, category, keywords } = card.dataset;
+  const name = card.querySelector("h3").textContent;
+  const categoryLabel = card.querySelector(".category").textContent;
+  const price = card.querySelector(".product-price");
+  const description = card.querySelector(".product-description").textContent;
+  const details = card.querySelector("template").content;
+  products.set(id, {
+    card,
+    category,
+    name,
+    searchable: normalizeSearch(`${name} ${categoryLabel} ${keywords}`).join(" ")
+  });
+
+  const option = document.createElement("option");
+  option.value = id;
+  option.textContent = name;
+  categoryGroups.get(category).append(option);
+
+  const button = card.querySelector("[data-details]");
+  button.hidden = false;
+  button.addEventListener("click", () => {
+    productTitle.textContent = name;
+    productCategory.textContent = categoryLabel;
+    productPrice.textContent = price.textContent;
+    productPrice.classList.toggle("price-on-request", price.classList.contains("price-on-request"));
+    productDescription.textContent = description;
+    productQuestions.replaceChildren(details.cloneNode(true));
+    productEnquiry.dataset.selection = id;
+    productDialog.showModal();
+  });
+});
+
+search.addEventListener("input", updateCatalog);
+resetFilters.addEventListener("click", () => {
+  search.value = "";
+  selectCategory("");
+  search.focus();
+});
+
+document.querySelectorAll(".catalog-search, .departments, .catalog-toolbar").forEach((element) => {
+  element.hidden = false;
+});
+
 function updatePreview() {
-  const product = products[categorySelect.value];
-  const item = product ? product.name.toLowerCase() : "your products";
+  const product = products.get(categorySelect.value);
   const question = questionInput.value.trim() || "Could you share available models and current prices?";
-  messagePreview.value = `Hello Gajanan Aqua and Home Appliances, I’m interested in ${item}. ${question}`;
+  const item = product ? ` I'm enquiring about ${product.name}.` : "";
+  messagePreview.value = `Hello Gajanan Aqua and Home Appliances.${item} ${question}`;
 }
 
 function openEnquiry(productId = "") {
@@ -158,7 +142,9 @@ function openEnquiry(productId = "") {
   enquiryDialog.showModal();
 }
 
-document.querySelector("#open-enquiry").addEventListener("click", () => openEnquiry());
+const enquiryButton = document.querySelector("#open-enquiry");
+enquiryButton.hidden = false;
+enquiryButton.addEventListener("click", () => openEnquiry());
 productEnquiry.addEventListener("click", () => {
   productDialog.close();
   openEnquiry(productEnquiry.dataset.selection);

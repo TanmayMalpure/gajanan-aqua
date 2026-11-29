@@ -3,22 +3,22 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Explore water purifiers, kitchen essentials and home appliances at Gajanan Aqua and Home Appliances.">
+  <meta name="description" content="Browse water purifiers, commercial water plants, geysers, cooktops, appliances and plastic furniture at Gajanan Aqua and Home Appliances.">
   <meta name="theme-color" content="#09292c">
   <meta property="og:title" content="Gajanan Aqua and Home Appliances">
-  <meta property="og:description" content="Explore water purifiers, kitchen essentials and home appliances.">
+  <meta property="og:description" content="Water treatment, cooktops, geysers, appliances and plastic furniture for homes and businesses.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://gajanan-aqua-home-appliances.marvelousmangrove66.chatgpt.site">
-  <meta property="og:image" content="https://gajanan-aqua-home-appliances.marvelousmangrove66.chatgpt.site/assets/kitchen.webp">
+  <meta property="og:image" content="https://gajanan-aqua-home-appliances.marvelousmangrove66.chatgpt.site/assets/showroom.webp">
   <title>Gajanan Aqua and Home Appliances</title>
   <link rel="icon" href="assets/favicon.png" type="image/png">
   <link rel="preload" href="assets/outfit.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="styles.css">
   <script src="shop.js" defer></script>
 </head>
-<body>
+<body id="top">
   <a class="skip" href="#main">Skip to content</a>
-  <header class="site-header" id="top">
+  <header class="site-header">
     <div class="wrap header-inner">
       <a class="brand" href="#top" aria-label="Gajanan Aqua and Home Appliances home">
         <span class="brand-mark" aria-hidden="true"><span></span></span>
@@ -37,20 +37,20 @@
 
   <main id="main">
     <section class="hero" aria-labelledby="hero-title">
-      <picture class="hero-photo">
-        <source media="(max-width: 47rem)" srcset="assets/kitchen-mobile.webp" width="900" height="687">
-        <img src="assets/kitchen.webp" alt="" fetchpriority="high" width="1800" height="1200">
-      </picture>
       <div class="wrap hero-inner">
         <div class="hero-content">
-          <p class="eyebrow"><span class="eyebrow-line" aria-hidden="true"></span> WATER PURIFIERS &amp; APPLIANCES</p>
-          <h1 id="hero-title">Better water.<br><em>Smarter living.</em></h1>
-          <p class="hero-description">Explore water purifiers, kitchen essentials and home appliances for the way you live.</p>
+          <p class="eyebrow"><span class="eyebrow-line" aria-hidden="true"></span> WATER, COOKING &amp; HOME</p>
+          <h1 id="hero-title">For your home.<br><em>For your business.</em></h1>
+          <p class="hero-description">Home and commercial water treatment, cooktops, geysers, appliances and plastic furniture.</p>
           <div class="hero-actions">
             <a class="button button-primary" href="#products">Browse products</a>
             <a class="button button-ghost" href="#enquiries">WhatsApp enquiries</a>
           </div>
         </div>
+        <picture class="hero-photo">
+          <source media="(max-width: 47rem)" srcset="assets/showroom-mobile.webp" width="900" height="620">
+          <img src="assets/showroom.webp" alt="Water purifier and glass-top cooktop in a green kitchen" fetchpriority="high" width="1536" height="1024">
+        </picture>
       </div>
     </section>
 
@@ -58,93 +58,502 @@
       <div class="wrap">
         <div class="catalog-heading">
           <div>
-            <p class="eyebrow"><span class="eyebrow-line" aria-hidden="true"></span> PRODUCT RANGE</p>
-            <h2 id="products-title">Everyday essentials</h2>
-            <p class="section-description">Find the right products for your kitchen and home.</p>
+            <p class="eyebrow"><span class="eyebrow-line" aria-hidden="true"></span> PRODUCT CATALOG</p>
+            <h2 id="products-title">Find what you need</h2>
           </div>
-          <div class="filters" role="group" aria-label="Filter products">
-            <button type="button" data-filter="all" aria-pressed="true">All products</button>
-            <button type="button" data-filter="water" aria-pressed="false">Water purifiers</button>
-            <button type="button" data-filter="kitchen" aria-pressed="false">Kitchen</button>
-            <button type="button" data-filter="home" aria-pressed="false">Home</button>
+          <div class="catalog-search" hidden>
+            <label for="product-search">Search products</label>
+            <div class="search-field">
+              <input id="product-search" type="search" placeholder="Try 3-burner or plastic chair" autocomplete="off">
+            </div>
           </div>
         </div>
-        <p class="sr-only" id="filter-status" role="status"></p>
+        <div class="departments" role="group" aria-label="Filter by product category" hidden>
+          <button class="department" type="button" data-filter="water" aria-pressed="false">
+            <img src="assets/commercial-purifier.webp" alt="" width="576" height="352" loading="lazy">
+            <span><strong>Water purification</strong><small>Home and commercial</small></span>
+          </button>
+          <button class="department" type="button" data-filter="heating" aria-pressed="false">
+            <img src="assets/electric-geyser.webp" alt="" width="576" height="352" loading="lazy">
+            <span><strong>Water heating</strong><small>Geysers and boilers</small></span>
+          </button>
+          <button class="department" type="button" data-filter="cooking" aria-pressed="false">
+            <img src="assets/gas-3.webp" alt="" width="576" height="352" loading="lazy">
+            <span><strong>Cooking</strong><small>Cooktops and kitchen appliances</small></span>
+          </button>
+          <button class="department" type="button" data-filter="home" aria-pressed="false">
+            <img src="assets/washing-machine.webp" alt="" width="576" height="352" loading="lazy">
+            <span><strong>Home appliances</strong><small>Laundry, cooling and more</small></span>
+          </button>
+          <button class="department" type="button" data-filter="furniture" aria-pressed="false">
+            <img src="assets/armchair.webp" alt="" width="576" height="352" loading="lazy">
+            <span><strong>Plastic furniture</strong><small>Chairs and tables</small></span>
+          </button>
+        </div>
+        <div class="catalog-toolbar" hidden>
+          <p id="filter-status" role="status">24 products</p>
+          <button class="reset-filters" type="button" hidden>Show all products</button>
+        </div>
         <div class="product-grid" id="product-grid">
-          <article class="product-card" data-category="water">
-            <div class="product-image"><img src="assets/ro-purifier.webp" alt="Illustrative black water purifier with a dispensing tap" width="576" height="352"></div>
+          <article class="product-card" data-product="ro" data-category="water" data-keywords="reverse osmosis domestic home filter filtration">
+            <div class="product-image"><img src="assets/ro-purifier.webp" alt="Black wall-mounted purifier with a tap" width="576" height="352"></div>
             <div class="product-info">
-              <p class="category">Water purifiers</p>
+              <p class="category">Water purification</p>
               <h3>RO water purifiers</h3>
-              <p>Compare reverse osmosis options for your drinking water needs.</p>
+              <p class="product-description">Compare reverse osmosis options for your drinking water needs.</p>
               <div class="product-card-actions">
                 <p class="product-price">₹15,000</p>
-                <button class="text-button" type="button" data-product="ro">View details <span class="plus" aria-hidden="true"></span></button>
+                <button class="text-button" type="button" aria-label="View details for RO water purifiers" data-details hidden>View details <span class="plus" aria-hidden="true"></span></button>
               </div>
             </div>
+            <template>
+              <ul class="detail-list">
+                <li>Is this model suitable for my water test results?</li>
+                <li>What storage capacity and installation space does it need?</li>
+                <li>What do replacement filters cost?</li>
+              </ul>
+            </template>
           </article>
-          <article class="product-card" data-category="water">
-            <div class="product-image"><img src="assets/uv-purifier.webp" alt="Illustrative compact white water purifier" width="576" height="352"></div>
+          <article class="product-card" data-product="electric-geyser" data-category="heating" data-keywords="electric geyser water heater hot water storage instant">
+            <div class="product-image"><img src="assets/electric-geyser.webp" alt="White cylindrical electric storage geyser" width="576" height="352"></div>
             <div class="product-info">
-              <p class="category">Water purifiers</p>
-              <h3>UV and UF purifiers</h3>
-              <p>Explore filtration options based on your water source and setup.</p>
+              <p class="category">Water heating</p>
+              <h3>Electric geysers</h3>
+              <p class="product-description">Compare electric water heaters for your bathroom or utility area.</p>
               <div class="product-card-actions">
                 <p class="product-price price-on-request">Price on enquiry</p>
-                <button class="text-button" type="button" data-product="uv">View details <span class="plus" aria-hidden="true"></span></button>
+                <button class="text-button" type="button" aria-label="View details for Electric geysers" data-details hidden>View details <span class="plus" aria-hidden="true"></span></button>
               </div>
             </div>
+            <template>
+              <ul class="detail-list">
+                <li>Which tank capacity suits my household?</li>
+                <li>What are the power and mounting requirements?</li>
+                <li>What does the warranty cover?</li>
+              </ul>
+            </template>
           </article>
-          <article class="product-card" data-category="kitchen">
-            <div class="product-image"><img src="assets/mixer.webp" alt="Illustrative mixer grinder with stainless steel jars" width="576" height="352"></div>
+          <article class="product-card" data-product="gas-2" data-category="cooking" data-keywords="two 2 burner stove lpg gas hob chulha">
+            <div class="product-image"><img src="assets/gas-2.webp" alt="Tabletop gas cooktop with two burners" width="576" height="352"></div>
             <div class="product-info">
-              <p class="category">Kitchen appliances</p>
-              <h3>Mixer grinders</h3>
-              <p>Compare jar sizes for grinding spices, blending batters and making chutneys.</p>
+              <p class="category">Cooking</p>
+              <h3>2-burner gas cooktops</h3>
+              <p class="product-description">Two cooking zones for everyday meals.</p>
               <div class="product-card-actions">
-                <p class="product-price">₹3,999</p>
-                <button class="text-button" type="button" data-product="mixer">View details <span class="plus" aria-hidden="true"></span></button>
+                <p class="product-price price-on-request">Price on enquiry</p>
+                <button class="text-button" type="button" aria-label="View details for 2-burner gas cooktops" data-details hidden>View details <span class="plus" aria-hidden="true"></span></button>
               </div>
             </div>
+            <template>
+              <ul class="detail-list">
+                <li>Which gas connection is this model designed for?</li>
+                <li>What are the dimensions and burner spacing?</li>
+                <li>What installation and warranty options are available?</li>
+              </ul>
+            </template>
           </article>
-          <article class="product-card" data-category="kitchen">
-            <div class="product-image"><img src="assets/air-fryer.webp" alt="Illustrative dark countertop air fryer" width="576" height="352" loading="lazy"></div>
+          <article class="product-card" data-product="armchair" data-category="furniture" data-keywords="plastic chair arm chair moulded molded patio outdoor garden">
+            <div class="product-image"><img src="assets/armchair.webp" alt="Terracotta molded plastic chair with armrests" width="576" height="352"></div>
             <div class="product-info">
-              <p class="category">Kitchen appliances</p>
-              <h3>Air fryers</h3>
-              <p>Explore countertop options for roasting, crisping and reheating.</p>
+              <p class="category">Plastic furniture</p>
+              <h3>Plastic armchairs</h3>
+              <p class="product-description">Molded chairs with armrests for everyday seating.</p>
               <div class="product-card-actions">
-                <p class="product-price">₹4,899</p>
-                <button class="text-button" type="button" data-product="air-fryer">View details <span class="plus" aria-hidden="true"></span></button>
+                <p class="product-price price-on-request">Price on enquiry</p>
+                <button class="text-button" type="button" aria-label="View details for Plastic armchairs" data-details hidden>View details <span class="plus" aria-hidden="true"></span></button>
               </div>
             </div>
+            <template>
+              <ul class="detail-list">
+                <li>Which colours and sizes are available?</li>
+                <li>Can the chairs be stacked?</li>
+                <li>Are quantity prices available?</li>
+              </ul>
+            </template>
           </article>
-          <article class="product-card" data-category="home">
-            <div class="product-image"><img src="assets/washing-machine.webp" alt="Illustrative silver front-loading washing machine" width="576" height="352" loading="lazy"></div>
+          <article class="product-card" data-product="commercial-purifier" data-category="water" data-keywords="commercial ro industrial filtration business filter office">
+            <div class="product-image"><img src="assets/commercial-purifier.webp" alt="Compact commercial purifier with blue filter housings" width="576" height="352" loading="lazy"></div>
+            <div class="product-info">
+              <p class="category">Water purification</p>
+              <h3>Commercial water purifiers</h3>
+              <p class="product-description">Explore drinking water systems for offices, shops and other shared spaces.</p>
+              <div class="product-card-actions">
+                <p class="product-price price-on-request">Price on enquiry</p>
+                <button class="text-button" type="button" aria-label="View details for Commercial water purifiers" data-details hidden>View details <span class="plus" aria-hidden="true"></span></button>
+              </div>
+            </div>
+            <template>
+              <ul class="detail-list">
+                <li>What hourly output suits our daily demand?</li>
+                <li>What source-water test results are needed?</li>
+                <li>What installation and servicing are available?</li>
+              </ul>
+            </template>
+          </article>
+          <article class="product-card" data-product="gas-4" data-category="cooking" data-keywords="four 4 burner stove lpg gas hob chulha">
+            <div class="product-image"><img src="assets/gas-4.webp" alt="Black gas cooktop with four burner positions" width="576" height="352" loading="lazy"></div>
+            <div class="product-info">
+              <p class="category">Cooking</p>
+              <h3>4-burner gas cooktops</h3>
+              <p class="product-description">Compare four-burner layouts for cooking several dishes.</p>
+              <div class="product-card-actions">
+                <p class="product-price price-on-request">Price on enquiry</p>
+                <button class="text-button" type="button" aria-label="View details for 4-burner gas cooktops" data-details hidden>View details <span class="plus" aria-hidden="true"></span></button>
+              </div>
+            </div>
+            <template>
+              <ul class="detail-list">
+                <li>Will my larger pots fit side by side?</li>
+                <li>What are the outside dimensions?</li>
+                <li>Which gas connection is the model designed for?</li>
+              </ul>
+            </template>
+          </article>
+          <article class="product-card" data-product="washing-machine" data-category="home" data-keywords="washer laundry front loading top loading">
+            <div class="product-image"><img src="assets/washing-machine.webp" alt="Silver front-loading washing machine" width="576" height="352" loading="lazy"></div>
             <div class="product-info">
               <p class="category">Home appliances</p>
               <h3>Washing machines</h3>
-              <p>Compare load sizes and styles for your space and laundry routine.</p>
+              <p class="product-description">Compare load sizes and styles for your space and laundry routine.</p>
               <div class="product-card-actions">
                 <p class="product-price">₹35,999</p>
-                <button class="text-button" type="button" data-product="washing-machine">View details <span class="plus" aria-hidden="true"></span></button>
+                <button class="text-button" type="button" aria-label="View details for Washing machines" data-details hidden>View details <span class="plus" aria-hidden="true"></span></button>
               </div>
             </div>
+            <template>
+              <ul class="detail-list">
+                <li>What are the dimensions including room for the door or lid?</li>
+                <li>What power, inlet and drainage connections does it need?</li>
+                <li>Which wash cycles and warranty terms are included?</li>
+              </ul>
+            </template>
           </article>
-          <article class="product-card" data-category="home">
-            <div class="product-image"><img src="assets/fridge.webp" alt="Illustrative dark stainless steel refrigerator" width="576" height="352" loading="lazy"></div>
+          <article class="product-card" data-product="table" data-category="furniture" data-keywords="plastic table furniture patio outdoor dining utility rectangular">
+            <div class="product-image"><img src="assets/plastic-table.webp" alt="Dark teal rectangular plastic utility table" width="576" height="352" loading="lazy"></div>
+            <div class="product-info">
+              <p class="category">Plastic furniture</p>
+              <h3>Plastic tables</h3>
+              <p class="product-description">Compare practical tables for homes, shops and gatherings.</p>
+              <div class="product-card-actions">
+                <p class="product-price price-on-request">Price on enquiry</p>
+                <button class="text-button" type="button" aria-label="View details for Plastic tables" data-details hidden>View details <span class="plus" aria-hidden="true"></span></button>
+              </div>
+            </div>
+            <template>
+              <ul class="detail-list">
+                <li>Which tabletop shapes and sizes are available?</li>
+                <li>How many people can sit around the table?</li>
+                <li>Which colours and leg styles are available?</li>
+              </ul>
+            </template>
+          </article>
+          <article class="product-card" data-product="uv" data-category="water" data-keywords="uv uf ultraviolet ultrafiltration water filter">
+            <div class="product-image"><img src="assets/uv-purifier.webp" alt="Compact white water purifier" width="576" height="352" loading="lazy"></div>
+            <div class="product-info">
+              <p class="category">Water purification</p>
+              <h3>UV and UF purifiers</h3>
+              <p class="product-description">Explore filtration options based on your water source and setup.</p>
+              <div class="product-card-actions">
+                <p class="product-price price-on-request">Price on enquiry</p>
+                <button class="text-button" type="button" aria-label="View details for UV and UF purifiers" data-details hidden>View details <span class="plus" aria-hidden="true"></span></button>
+              </div>
+            </div>
+            <template>
+              <ul class="detail-list">
+                <li>Which type suits my water test results?</li>
+                <li>Does it need power or a minimum water pressure?</li>
+                <li>What routine maintenance should I plan for?</li>
+              </ul>
+            </template>
+          </article>
+          <article class="product-card" data-product="gas-geyser" data-category="heating" data-keywords="gas geyser lpg instant water heater hot water">
+            <div class="product-image"><img src="assets/gas-geyser.webp" alt="White wall-mounted gas geyser with lower controls" width="576" height="352" loading="lazy"></div>
+            <div class="product-info">
+              <p class="category">Water heating</p>
+              <h3>Gas geysers</h3>
+              <p class="product-description">Compare gas water heaters by capacity and installation requirements.</p>
+              <div class="product-card-actions">
+                <p class="product-price price-on-request">Price on enquiry</p>
+                <button class="text-button" type="button" aria-label="View details for Gas geysers" data-details hidden>View details <span class="plus" aria-hidden="true"></span></button>
+              </div>
+            </div>
+            <template>
+              <ul class="detail-list">
+                <li>Which fuel type does the model support?</li>
+                <li>What site and ventilation requirements should an installer check?</li>
+                <li>What servicing and warranty are available?</li>
+              </ul>
+            </template>
+          </article>
+          <article class="product-card" data-product="gas-1" data-category="cooking" data-keywords="one single 1 burner stove lpg gas hob chulha small">
+            <div class="product-image"><img src="assets/gas-1.webp" alt="Compact gas cooktop with one burner" width="576" height="352" loading="lazy"></div>
+            <div class="product-info">
+              <p class="category">Cooking</p>
+              <h3>1-burner gas cooktops</h3>
+              <p class="product-description">A compact gas-stove format for a single pan.</p>
+              <div class="product-card-actions">
+                <p class="product-price price-on-request">Price on enquiry</p>
+                <button class="text-button" type="button" aria-label="View details for 1-burner gas cooktops" data-details hidden>View details <span class="plus" aria-hidden="true"></span></button>
+              </div>
+            </div>
+            <template>
+              <ul class="detail-list">
+                <li>What pan sizes fit the burner?</li>
+                <li>Which gas connection is this designed for?</li>
+                <li>How much counter space and clearance does it need?</li>
+              </ul>
+            </template>
+          </article>
+          <article class="product-card" data-product="fridge" data-category="home" data-keywords="fridge freezer cooling refrigerator double door">
+            <div class="product-image"><img src="assets/fridge.webp" alt="Dark stainless-steel refrigerator" width="576" height="352" loading="lazy"></div>
             <div class="product-info">
               <p class="category">Home appliances</p>
               <h3>Refrigerators</h3>
-              <p>Consider storage capacity and layouts that fit your kitchen.</p>
+              <p class="product-description">Choose a capacity and layout that fit your kitchen.</p>
               <div class="product-card-actions">
                 <p class="product-price">₹74,999</p>
-                <button class="text-button" type="button" data-product="fridge">View details <span class="plus" aria-hidden="true"></span></button>
+                <button class="text-button" type="button" aria-label="View details for Refrigerators" data-details hidden>View details <span class="plus" aria-hidden="true"></span></button>
               </div>
             </div>
+            <template>
+              <ul class="detail-list">
+                <li>What are the usable fridge and freezer capacities?</li>
+                <li>What ventilation and door clearance are needed?</li>
+                <li>What is the energy rating?</li>
+              </ul>
+            </template>
+          </article>
+          <article class="product-card" data-product="commercial-plant" data-category="water" data-keywords="commercial water plant industrial reverse osmosis ro treatment filtration business">
+            <div class="product-image"><img src="assets/commercial-plant.webp" alt="Commercial water treatment plant on a stainless-steel frame" width="576" height="352" loading="lazy"></div>
+            <div class="product-info">
+              <p class="category">Water purification</p>
+              <h3>Commercial water plants</h3>
+              <p class="product-description">Discuss a water treatment plant sized for your premises and daily demand.</p>
+              <div class="product-card-actions">
+                <p class="product-price price-on-request">Price on enquiry</p>
+                <button class="text-button" type="button" aria-label="View details for Commercial water plants" data-details hidden>View details <span class="plus" aria-hidden="true"></span></button>
+              </div>
+            </div>
+            <template>
+              <ul class="detail-list">
+                <li>Can you size a plant from our daily volume and water test?</li>
+                <li>How much space and utility capacity should we allow?</li>
+                <li>What maintenance and service options are available?</li>
+              </ul>
+            </template>
+          </article>
+          <article class="product-card" data-product="water-boiler" data-category="heating" data-keywords="20 litre 20 liter 20liter 20litre 20l 20 l water baller boiler urn hot water dispenser commercial kettle">
+            <div class="product-image"><img src="assets/water-boiler.webp" alt="Stainless-steel hot water urn with a tap" width="576" height="352" loading="lazy"></div>
+            <div class="product-info">
+              <p class="category">Water heating</p>
+              <h3>20-litre water boilers</h3>
+              <p class="product-description">Explore hot-water urns for serving drinks and shared use.</p>
+              <div class="product-card-actions">
+                <p class="product-price price-on-request">Price on enquiry</p>
+                <button class="text-button" type="button" aria-label="View details for 20-litre water boilers" data-details hidden>View details <span class="plus" aria-hidden="true"></span></button>
+              </div>
+            </div>
+            <template>
+              <ul class="detail-list">
+                <li>What power and heating controls does this model use?</li>
+                <li>Does it have a keep-warm setting?</li>
+                <li>How is the urn cleaned and descaled?</li>
+              </ul>
+            </template>
+          </article>
+          <article class="product-card" data-product="gas-3" data-category="cooking" data-keywords="three 3 burner stove lpg gas hob chulha">
+            <div class="product-image"><img src="assets/gas-3.webp" alt="Tabletop gas cooktop with three burners" width="576" height="352" loading="lazy"></div>
+            <div class="product-info">
+              <p class="category">Cooking</p>
+              <h3>3-burner gas cooktops</h3>
+              <p class="product-description">Compare three-burner layouts for your counter and cookware.</p>
+              <div class="product-card-actions">
+                <p class="product-price price-on-request">Price on enquiry</p>
+                <button class="text-button" type="button" aria-label="View details for 3-burner gas cooktops" data-details hidden>View details <span class="plus" aria-hidden="true"></span></button>
+              </div>
+            </div>
+            <template>
+              <ul class="detail-list">
+                <li>How far apart are the burners?</li>
+                <li>Is the layout suitable for my most-used pans?</li>
+                <li>Which gas connection does it support?</li>
+              </ul>
+            </template>
+          </article>
+          <article class="product-card" data-product="iron" data-category="home" data-keywords="cloth iron clothes iron electric dry steam press ironing laundry">
+            <div class="product-image"><img src="assets/iron.webp" alt="White and mint electric clothes iron" width="576" height="352" loading="lazy"></div>
+            <div class="product-info">
+              <p class="category">Home appliances</p>
+              <h3>Clothes irons</h3>
+              <p class="product-description">Explore irons for everyday pressing and garment care.</p>
+              <div class="product-card-actions">
+                <p class="product-price price-on-request">Price on enquiry</p>
+                <button class="text-button" type="button" aria-label="View details for Clothes irons" data-details hidden>View details <span class="plus" aria-hidden="true"></span></button>
+              </div>
+            </div>
+            <template>
+              <ul class="detail-list">
+                <li>Which dry and steam models are available?</li>
+                <li>What soleplate and fabric settings are offered?</li>
+                <li>What is the cord length and warranty?</li>
+              </ul>
+            </template>
+          </article>
+          <article class="product-card" data-product="armless-chair" data-category="furniture" data-keywords="plastic chair stacking stackable dining armless">
+            <div class="product-image"><img src="assets/armless-chair.webp" alt="Sage-green armless plastic dining chair" width="576" height="352" loading="lazy"></div>
+            <div class="product-info">
+              <p class="category">Plastic furniture</p>
+              <h3>Armless plastic chairs</h3>
+              <p class="product-description">Simple seating that fits around tables or in smaller spaces.</p>
+              <div class="product-card-actions">
+                <p class="product-price price-on-request">Price on enquiry</p>
+                <button class="text-button" type="button" aria-label="View details for Armless plastic chairs" data-details hidden>View details <span class="plus" aria-hidden="true"></span></button>
+              </div>
+            </div>
+            <template>
+              <ul class="detail-list">
+                <li>What are the seat height and dimensions?</li>
+                <li>Which colours are available?</li>
+                <li>How many chairs can be stacked safely?</li>
+              </ul>
+            </template>
+          </article>
+          <article class="product-card" data-product="glass-top" data-category="cooking" data-keywords="glass top glass-top black gas burner stove hob chulha">
+            <div class="product-image"><img src="assets/glass-top.webp" alt="Reflective black glass-top gas cooktop" width="576" height="352" loading="lazy"></div>
+            <div class="product-info">
+              <p class="category">Cooking</p>
+              <h3>Glass-top gas cooktops</h3>
+              <p class="product-description">Compare glass finishes, burner layouts and cleaning requirements.</p>
+              <div class="product-card-actions">
+                <p class="product-price price-on-request">Price on enquiry</p>
+                <button class="text-button" type="button" aria-label="View details for Glass-top gas cooktops" data-details hidden>View details <span class="plus" aria-hidden="true"></span></button>
+              </div>
+            </div>
+            <template>
+              <ul class="detail-list">
+                <li>Which burner counts and sizes are available?</li>
+                <li>How should the glass surface be cleaned?</li>
+                <li>What does the warranty cover?</li>
+              </ul>
+            </template>
+          </article>
+          <article class="product-card" data-product="steel-top" data-category="cooking" data-keywords="stainless steel stailess steel steel top silver gas burner stove hob chulha">
+            <div class="product-image"><img src="assets/steel-top.webp" alt="Brushed stainless-steel gas cooktop" width="576" height="352" loading="lazy"></div>
+            <div class="product-info">
+              <p class="category">Cooking</p>
+              <h3>Stainless-steel gas cooktops</h3>
+              <p class="product-description">Explore metal-top cooktops in different sizes and layouts.</p>
+              <div class="product-card-actions">
+                <p class="product-price price-on-request">Price on enquiry</p>
+                <button class="text-button" type="button" aria-label="View details for Stainless-steel gas cooktops" data-details hidden>View details <span class="plus" aria-hidden="true"></span></button>
+              </div>
+            </div>
+            <template>
+              <ul class="detail-list">
+                <li>Which burner counts and widths are available?</li>
+                <li>What are the top and pan supports made of?</li>
+                <li>Which gas connection does the model support?</li>
+              </ul>
+            </template>
+          </article>
+          <article class="product-card" data-product="infrared" data-category="cooking" data-keywords="infrared infrared stove electric ceramic single 1 one burner cooktop">
+            <div class="product-image"><img src="assets/infrared.webp" alt="Flat black electric infrared cooktop with one cooking zone" width="576" height="352" loading="lazy"></div>
+            <div class="product-info">
+              <p class="category">Cooking</p>
+              <h3>Single-burner infrared cooktops</h3>
+              <p class="product-description">Compare electric single-zone cooktops for compact worktops.</p>
+              <div class="product-card-actions">
+                <p class="product-price price-on-request">Price on enquiry</p>
+                <button class="text-button" type="button" aria-label="View details for Single-burner infrared cooktops" data-details hidden>View details <span class="plus" aria-hidden="true"></span></button>
+              </div>
+            </div>
+            <template>
+              <ul class="detail-list">
+                <li>What cookware works with this model?</li>
+                <li>What socket and power rating does it need?</li>
+                <li>What heat controls are available?</li>
+              </ul>
+            </template>
+          </article>
+          <article class="product-card" data-product="mixer" data-category="cooking" data-keywords="mixer grinder blender mixie kitchen chutney">
+            <div class="product-image"><img src="assets/mixer.webp" alt="Mixer grinder with stainless-steel jars" width="576" height="352" loading="lazy"></div>
+            <div class="product-info">
+              <p class="category">Cooking</p>
+              <h3>Mixer grinders</h3>
+              <p class="product-description">Compare jar sizes for grinding spices, blending batters and making chutneys.</p>
+              <div class="product-card-actions">
+                <p class="product-price">₹3,999</p>
+                <button class="text-button" type="button" aria-label="View details for Mixer grinders" data-details hidden>View details <span class="plus" aria-hidden="true"></span></button>
+              </div>
+            </div>
+            <template>
+              <ul class="detail-list">
+                <li>Which jars and blades come with this model?</li>
+                <li>What batch size is each jar designed for?</li>
+                <li>Are spare jars and blades available?</li>
+              </ul>
+            </template>
+          </article>
+          <article class="product-card" data-product="air-fryer" data-category="cooking" data-keywords="air fryer airfryer roasting kitchen basket">
+            <div class="product-image"><img src="assets/air-fryer.webp" alt="Dark countertop air fryer" width="576" height="352" loading="lazy"></div>
+            <div class="product-info">
+              <p class="category">Cooking</p>
+              <h3>Air fryers</h3>
+              <p class="product-description">Explore countertop options for roasting, crisping and reheating.</p>
+              <div class="product-card-actions">
+                <p class="product-price">₹4,899</p>
+                <button class="text-button" type="button" aria-label="View details for Air fryers" data-details hidden>View details <span class="plus" aria-hidden="true"></span></button>
+              </div>
+            </div>
+            <template>
+              <ul class="detail-list">
+                <li>What is the usable basket capacity?</li>
+                <li>How much counter clearance does it need?</li>
+                <li>Which parts can be removed for cleaning?</li>
+              </ul>
+            </template>
+          </article>
+          <article class="product-card" data-product="high-back-chair" data-category="furniture" data-keywords="plastic chair high back tall slatted outdoor patio molded">
+            <div class="product-image"><img src="assets/high-back-chair.webp" alt="White high-back plastic chair with armrests" width="576" height="352" loading="lazy"></div>
+            <div class="product-info">
+              <p class="category">Plastic furniture</p>
+              <h3>High-back plastic chairs</h3>
+              <p class="product-description">Choose from chairs with taller backs and molded armrests.</p>
+              <div class="product-card-actions">
+                <p class="product-price price-on-request">Price on enquiry</p>
+                <button class="text-button" type="button" aria-label="View details for High-back plastic chairs" data-details hidden>View details <span class="plus" aria-hidden="true"></span></button>
+              </div>
+            </div>
+            <template>
+              <ul class="detail-list">
+                <li>What are the overall height and seat width?</li>
+                <li>Which models suit outdoor use?</li>
+                <li>What colours are available?</li>
+              </ul>
+            </template>
+          </article>
+          <article class="product-card" data-product="cafe-chair" data-category="furniture" data-keywords="plastic chair cafe café perforated mesh dining stackable outdoor">
+            <div class="product-image"><img src="assets/cafe-chair.webp" alt="Blue plastic café chair with a perforated back" width="576" height="352" loading="lazy"></div>
+            <div class="product-info">
+              <p class="category">Plastic furniture</p>
+              <h3>Plastic café chairs</h3>
+              <p class="product-description">Browse perforated-back styles for dining areas and cafés.</p>
+              <div class="product-card-actions">
+                <p class="product-price price-on-request">Price on enquiry</p>
+                <button class="text-button" type="button" aria-label="View details for Plastic café chairs" data-details hidden>View details <span class="plus" aria-hidden="true"></span></button>
+              </div>
+            </div>
+            <template>
+              <ul class="detail-list">
+                <li>Which colours and finishes are available?</li>
+                <li>Can the chairs be stacked?</li>
+                <li>What prices are available for multiple chairs?</li>
+              </ul>
+            </template>
           </article>
         </div>
-        <p class="catalog-note">Images illustrate product categories. Confirm model details, current prices and availability on WhatsApp.</p>
+        <p class="catalog-empty" hidden>No products match your search. Try a different term or show all products.</p>
+        <p class="catalog-note">Product images are illustrative. Contact us to confirm exact models, current prices and availability.</p>
       </div>
     </section>
 
@@ -165,6 +574,10 @@
             <p>Check the width, depth and height where the appliance will go. Allow room for doors, ventilation, power and any water connections.</p>
           </details>
           <details>
+            <summary>Estimate your business’s water use <span class="plus" aria-hidden="true"></span></summary>
+            <p>Have your peak hourly demand, daily water use and any source-water test results ready when you ask about a commercial purifier or treatment plant.</p>
+          </details>
+          <details>
             <summary>Ask about upkeep and warranty <span class="plus" aria-hidden="true"></span></summary>
             <p>Ask what the warranty covers, what installation requires and how often filters or other parts may need replacing.</p>
           </details>
@@ -181,7 +594,7 @@
         </div>
         <div class="enquiry-actions">
           <a class="button button-primary" href="https://wa.me/917058559902?text=Hello%20Gajanan%20Aqua%20and%20Home%20Appliances%2C%20could%20you%20share%20available%20models%20and%20current%20prices%3F" target="_blank" rel="noopener noreferrer">Chat on WhatsApp</a>
-          <button class="button button-ghost" type="button" id="open-enquiry">Write an enquiry</button>
+          <button class="button button-ghost" type="button" id="open-enquiry" hidden>Write an enquiry</button>
         </div>
       </div>
     </section>
@@ -206,7 +619,7 @@
       <p class="product-price" id="product-dialog-price"></p>
       <p class="dialog-description" id="product-dialog-description"></p>
       <h3>What to ask about</h3>
-      <ul class="detail-list" id="product-dialog-list"></ul>
+      <div id="product-dialog-list"></div>
       <button class="button button-dark" id="product-enquiry" type="button">Enquire on WhatsApp</button>
     </div>
   </dialog>
@@ -221,12 +634,6 @@
         <div class="select-wrap">
           <select id="enquiry-product">
             <option value="">General enquiry</option>
-            <option value="ro">RO water purifiers</option>
-            <option value="uv">UV and UF purifiers</option>
-            <option value="mixer">Mixer grinders</option>
-            <option value="air-fryer">Air fryers</option>
-            <option value="washing-machine">Washing machines</option>
-            <option value="fridge">Refrigerators</option>
           </select>
         </div>
         <label for="enquiry-question">Your question <span class="optional">(optional)</span></label>
