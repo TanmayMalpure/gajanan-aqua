@@ -1,0 +1,222 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Explore water purifiers, kitchen essentials and home appliances at Gajanan Aqua and Home Appliances.">
+  <meta name="theme-color" content="#09292c">
+  <meta property="og:title" content="Gajanan Aqua and Home Appliances">
+  <meta property="og:description" content="Explore water purifiers, kitchen essentials and home appliances.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://gajanan-aqua-home-appliances.marvelousmangrove66.chatgpt.site">
+  <meta property="og:image" content="https://gajanan-aqua-home-appliances.marvelousmangrove66.chatgpt.site/assets/kitchen.webp">
+  <title>Gajanan Aqua and Home Appliances</title>
+  <link rel="icon" href="assets/favicon.png" type="image/png">
+  <link rel="preload" href="assets/outfit.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="styles.css">
+  <script src="shop.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-header" id="top">
+    <div class="wrap header-inner">
+      <a class="brand" href="#top" aria-label="Gajanan Aqua and Home Appliances home">
+        <span class="brand-mark" aria-hidden="true"><span></span></span>
+        <span class="brand-name"><strong>Gajanan Aqua</strong><span>AND HOME APPLIANCES</span></span>
+      </a>
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="main-navigation">Menu<span class="chevron" aria-hidden="true"></span></button>
+      <nav class="main-nav" id="main-navigation" aria-label="Main navigation">
+        <a href="#top">Home</a>
+        <a href="#products">Products</a>
+        <a href="#guide">Buying guide</a>
+        <a class="nav-contact" href="#enquiries">Contact</a>
+      </nav>
+      <a class="button button-outline header-action" href="#enquiries">Contact</a>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero" aria-labelledby="hero-title">
+      <picture class="hero-photo">
+        <source media="(max-width: 47rem)" srcset="assets/kitchen-mobile.webp" width="900" height="687">
+        <img src="assets/kitchen.webp" alt="" fetchpriority="high" width="1800" height="1200">
+      </picture>
+      <div class="wrap hero-inner">
+        <div class="hero-content">
+          <p class="eyebrow"><span class="eyebrow-line" aria-hidden="true"></span> WATER PURIFIERS &amp; APPLIANCES</p>
+          <h1 id="hero-title">Better water.<br><em>Smarter living.</em></h1>
+          <p class="hero-description">Explore water purifiers, kitchen essentials and home appliances for the way you live.</p>
+          <div class="hero-actions">
+            <a class="button button-primary" href="#products">Browse products</a>
+            <a class="button button-ghost" href="#enquiries">Make an enquiry</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="catalog section-space" id="products" aria-labelledby="products-title">
+      <div class="wrap">
+        <div class="catalog-heading">
+          <div>
+            <p class="eyebrow"><span class="eyebrow-line" aria-hidden="true"></span> PRODUCT RANGE</p>
+            <h2 id="products-title">Everyday essentials</h2>
+            <p class="section-description">Find the right products for your kitchen and home.</p>
+          </div>
+          <div class="filters" role="group" aria-label="Filter products">
+            <button type="button" data-filter="all" aria-pressed="true">All products</button>
+            <button type="button" data-filter="water" aria-pressed="false">Water purifiers</button>
+            <button type="button" data-filter="kitchen" aria-pressed="false">Kitchen</button>
+            <button type="button" data-filter="home" aria-pressed="false">Home</button>
+          </div>
+        </div>
+        <p class="sr-only" id="filter-status" role="status"></p>
+        <div class="product-grid" id="product-grid">
+          <article class="product-card" data-category="water">
+            <div class="product-image"><img src="assets/ro-purifier.webp" alt="Illustrative black water purifier with a dispensing tap" width="576" height="352"></div>
+            <div class="product-info">
+              <p class="category">Water purifiers</p>
+              <h3>RO water purifiers</h3>
+              <p>Compare reverse osmosis options for your drinking water needs.</p>
+              <button class="text-button" type="button" data-product="ro">View details <span class="plus" aria-hidden="true"></span></button>
+            </div>
+          </article>
+          <article class="product-card" data-category="water">
+            <div class="product-image"><img src="assets/uv-purifier.webp" alt="Illustrative compact white water purifier" width="576" height="352"></div>
+            <div class="product-info">
+              <p class="category">Water purifiers</p>
+              <h3>UV and UF purifiers</h3>
+              <p>Explore filtration options based on your water source and setup.</p>
+              <button class="text-button" type="button" data-product="uv">View details <span class="plus" aria-hidden="true"></span></button>
+            </div>
+          </article>
+          <article class="product-card" data-category="kitchen">
+            <div class="product-image"><img src="assets/mixer.webp" alt="Illustrative mixer grinder with stainless steel jars" width="576" height="352"></div>
+            <div class="product-info">
+              <p class="category">Kitchen appliances</p>
+              <h3>Mixer grinders</h3>
+              <p>Compare jar sizes for grinding spices, blending batters and making chutneys.</p>
+              <button class="text-button" type="button" data-product="mixer">View details <span class="plus" aria-hidden="true"></span></button>
+            </div>
+          </article>
+          <article class="product-card" data-category="kitchen">
+            <div class="product-image"><img src="assets/air-fryer.webp" alt="Illustrative dark countertop air fryer" width="576" height="352" loading="lazy"></div>
+            <div class="product-info">
+              <p class="category">Kitchen appliances</p>
+              <h3>Air fryers</h3>
+              <p>Explore countertop options for roasting, crisping and reheating.</p>
+              <button class="text-button" type="button" data-product="air-fryer">View details <span class="plus" aria-hidden="true"></span></button>
+            </div>
+          </article>
+          <article class="product-card" data-category="home">
+            <div class="product-image"><img src="assets/washing-machine.webp" alt="Illustrative silver front-loading washing machine" width="576" height="352" loading="lazy"></div>
+            <div class="product-info">
+              <p class="category">Home appliances</p>
+              <h3>Washing machines</h3>
+              <p>Compare load sizes and styles for your space and laundry routine.</p>
+              <button class="text-button" type="button" data-product="washing-machine">View details <span class="plus" aria-hidden="true"></span></button>
+            </div>
+          </article>
+          <article class="product-card" data-category="home">
+            <div class="product-image"><img src="assets/fridge.webp" alt="Illustrative dark stainless steel refrigerator" width="576" height="352" loading="lazy"></div>
+            <div class="product-info">
+              <p class="category">Home appliances</p>
+              <h3>Refrigerators</h3>
+              <p>Consider storage capacity and layouts that fit your kitchen.</p>
+              <button class="text-button" type="button" data-product="fridge">View details <span class="plus" aria-hidden="true"></span></button>
+            </div>
+          </article>
+        </div>
+        <p class="catalog-note">Images illustrate product categories. Ask the shop about current models, prices and availability.</p>
+      </div>
+    </section>
+
+    <section class="guide section-space" id="guide" aria-labelledby="guide-title">
+      <div class="wrap guide-layout">
+        <div class="guide-intro">
+          <p class="eyebrow"><span class="eyebrow-line" aria-hidden="true"></span> BUYING GUIDE</p>
+          <h2 id="guide-title">Choose what fits your home.</h2>
+          <p class="section-description">A few details help you narrow down your options before you shop.</p>
+        </div>
+        <div class="guide-items">
+          <details open>
+            <summary>Start with your water source <span class="plus" aria-hidden="true"></span></summary>
+            <p>Tell us if you use municipal, borewell or tanker water. A recent water test can help guide the choice of purifier.</p>
+          </details>
+          <details>
+            <summary>Measure the space you have <span class="plus" aria-hidden="true"></span></summary>
+            <p>Check the width, depth and height where the appliance will go. Allow room for doors, ventilation, power and any water connections.</p>
+          </details>
+          <details>
+            <summary>Ask about upkeep and warranty <span class="plus" aria-hidden="true"></span></summary>
+            <p>Ask what the warranty covers, what installation requires and how often filters or other parts may need replacing.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <section class="enquiries section-space" id="enquiries" aria-labelledby="enquiry-title">
+      <div class="wrap enquiry-layout">
+        <div>
+          <p class="eyebrow"><span class="eyebrow-line" aria-hidden="true"></span> PRODUCT ENQUIRIES</p>
+          <h2 id="enquiry-title">What are you looking for?</h2>
+          <p>Prepare a message about models, prices or availability to share with the shop.</p>
+        </div>
+        <button class="button button-primary" type="button" id="open-enquiry">Prepare an enquiry</button>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <a class="brand" href="#top" aria-label="Gajanan Aqua and Home Appliances home">
+        <span class="brand-mark" aria-hidden="true"><span></span></span>
+        <span class="brand-name"><strong>Gajanan Aqua</strong><span>AND HOME APPLIANCES</span></span>
+      </a>
+      <p>© Gajanan Aqua and Home Appliances</p>
+      <a class="footer-link" href="#top">Back to top</a>
+    </div>
+  </footer>
+
+  <dialog id="product-dialog" aria-labelledby="product-dialog-title">
+    <div class="dialog-content">
+      <button class="dialog-close" type="button" data-close aria-label="Close product details">×</button>
+      <p class="category" id="product-dialog-category"></p>
+      <h2 id="product-dialog-title"></h2>
+      <p id="product-dialog-description"></p>
+      <h3>What to ask about</h3>
+      <ul class="detail-list" id="product-dialog-list"></ul>
+      <button class="button button-dark" id="product-enquiry" type="button">Prepare an enquiry</button>
+    </div>
+  </dialog>
+
+  <dialog id="enquiry-dialog" aria-labelledby="enquiry-dialog-title">
+    <div class="dialog-content">
+      <button class="dialog-close" type="button" data-close aria-label="Close enquiry">×</button>
+      <h2 id="enquiry-dialog-title">Prepare an enquiry</h2>
+      <p class="dialog-description">Shop contact details are pending. Copy your message to share it when you have a way to contact the shop.</p>
+      <form id="enquiry-form">
+        <label for="enquiry-product">Product</label>
+        <div class="select-wrap">
+          <select id="enquiry-product" name="product">
+            <option value="">General enquiry</option>
+            <option value="ro">RO water purifiers</option>
+            <option value="uv">UV and UF purifiers</option>
+            <option value="mixer">Mixer grinders</option>
+            <option value="air-fryer">Air fryers</option>
+            <option value="washing-machine">Washing machines</option>
+            <option value="fridge">Refrigerators</option>
+          </select>
+        </div>
+        <label for="enquiry-question">Your question <span class="optional">(optional)</span></label>
+        <textarea id="enquiry-question" name="question" rows="3" maxlength="500" placeholder="For example, what models are available and what do they cost?"></textarea>
+        <label for="enquiry-preview">Message to share</label>
+        <textarea id="enquiry-preview" rows="3" readonly></textarea>
+        <div class="copy-row">
+          <button class="button button-dark" type="submit">Copy enquiry</button>
+          <span id="copy-status" role="status"></span>
+        </div>
+      </form>
+    </div>
+  </dialog>
+</body>
+</html>
