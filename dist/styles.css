@@ -286,13 +286,23 @@ h2 {
 .product-info h3 { font-size: clamp(1.45rem, 2.2vw, 1.85rem); font-weight: 600; margin-top: 0.33rem; letter-spacing: -0.025em; }
 .product-info h3 + p { color: var(--muted); margin-top: 0.45rem; margin-bottom: 1.05rem; }
 
+.product-card-actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.15rem 0.75rem;
+  margin-top: auto;
+}
+
+.product-price { font-size: 1.18rem; font-weight: 700; }
+.price-on-request { color: var(--muted); font-size: 0.875rem; }
+
 .text-button {
-  align-self: flex-start;
   display: inline-flex;
   align-items: center;
   gap: 0.55rem;
   min-height: 2.5rem;
-  margin-top: auto;
   padding: 0;
   color: var(--teal);
   background: transparent;
@@ -332,7 +342,8 @@ h2 {
 .enquiries { background: var(--dark); color: var(--white); }
 .enquiry-layout { display: flex; align-items: center; justify-content: space-between; gap: 1.8rem; }
 .enquiry-layout h2 + p { color: #cae3df; margin-top: 0.8rem; }
-.enquiry-layout > button { flex-shrink: 0; }
+.contact-number { color: var(--white); white-space: nowrap; }
+.enquiry-actions { display: flex; flex-shrink: 0; flex-wrap: wrap; gap: 0.65rem; }
 
 .site-footer { background: var(--white); }
 .footer-inner { min-height: 7.2rem; display: flex; align-items: center; justify-content: space-between; gap: 1.5rem; padding-block: 1.1rem; }
@@ -353,7 +364,8 @@ body:has(dialog[open]) { overflow: hidden; }
 .dialog-content { position: relative; padding: clamp(1.35rem, 4vw, 2.25rem); }
 .dialog-content h2 { font-size: clamp(1.9rem, 5vw, 2.7rem); margin: 0.35rem 2rem 0.75rem 0; }
 .dialog-content h3 { font-size: 1.2rem; margin-top: 1.25rem; }
-.dialog-content h2 + p, .detail-list { color: var(--muted); }
+.dialog-description, .detail-list { color: var(--muted); }
+#product-dialog-price { margin-bottom: 0.5rem; }
 .dialog-close {
   position: absolute;
   top: 0.8rem;
@@ -396,8 +408,7 @@ body:has(dialog[open]) { overflow: hidden; }
   transform: rotate(45deg);
 }
 .select-wrap::after { content: ""; position: absolute; right: 1rem; top: 1rem; pointer-events: none; }
-.copy-row { display: flex; align-items: center; flex-wrap: wrap; gap: 0.7rem; margin-top: 0.6rem; }
-#copy-status { color: var(--teal); font-size: 0.9rem; font-weight: 600; }
+.enquiry-submit { justify-self: start; margin-top: 0.6rem; }
 
 @media (max-width: 66rem) {
   .wrap { width: calc(100% - 4.5rem); }

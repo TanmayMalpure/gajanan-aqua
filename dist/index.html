@@ -48,7 +48,7 @@
           <p class="hero-description">Explore water purifiers, kitchen essentials and home appliances for the way you live.</p>
           <div class="hero-actions">
             <a class="button button-primary" href="#products">Browse products</a>
-            <a class="button button-ghost" href="#enquiries">Make an enquiry</a>
+            <a class="button button-ghost" href="#enquiries">WhatsApp enquiries</a>
           </div>
         </div>
       </div>
@@ -77,7 +77,10 @@
               <p class="category">Water purifiers</p>
               <h3>RO water purifiers</h3>
               <p>Compare reverse osmosis options for your drinking water needs.</p>
-              <button class="text-button" type="button" data-product="ro">View details <span class="plus" aria-hidden="true"></span></button>
+              <div class="product-card-actions">
+                <p class="product-price">₹15,000</p>
+                <button class="text-button" type="button" data-product="ro">View details <span class="plus" aria-hidden="true"></span></button>
+              </div>
             </div>
           </article>
           <article class="product-card" data-category="water">
@@ -86,7 +89,10 @@
               <p class="category">Water purifiers</p>
               <h3>UV and UF purifiers</h3>
               <p>Explore filtration options based on your water source and setup.</p>
-              <button class="text-button" type="button" data-product="uv">View details <span class="plus" aria-hidden="true"></span></button>
+              <div class="product-card-actions">
+                <p class="product-price price-on-request">Price on enquiry</p>
+                <button class="text-button" type="button" data-product="uv">View details <span class="plus" aria-hidden="true"></span></button>
+              </div>
             </div>
           </article>
           <article class="product-card" data-category="kitchen">
@@ -95,7 +101,10 @@
               <p class="category">Kitchen appliances</p>
               <h3>Mixer grinders</h3>
               <p>Compare jar sizes for grinding spices, blending batters and making chutneys.</p>
-              <button class="text-button" type="button" data-product="mixer">View details <span class="plus" aria-hidden="true"></span></button>
+              <div class="product-card-actions">
+                <p class="product-price">₹3,999</p>
+                <button class="text-button" type="button" data-product="mixer">View details <span class="plus" aria-hidden="true"></span></button>
+              </div>
             </div>
           </article>
           <article class="product-card" data-category="kitchen">
@@ -104,7 +113,10 @@
               <p class="category">Kitchen appliances</p>
               <h3>Air fryers</h3>
               <p>Explore countertop options for roasting, crisping and reheating.</p>
-              <button class="text-button" type="button" data-product="air-fryer">View details <span class="plus" aria-hidden="true"></span></button>
+              <div class="product-card-actions">
+                <p class="product-price">₹4,899</p>
+                <button class="text-button" type="button" data-product="air-fryer">View details <span class="plus" aria-hidden="true"></span></button>
+              </div>
             </div>
           </article>
           <article class="product-card" data-category="home">
@@ -113,7 +125,10 @@
               <p class="category">Home appliances</p>
               <h3>Washing machines</h3>
               <p>Compare load sizes and styles for your space and laundry routine.</p>
-              <button class="text-button" type="button" data-product="washing-machine">View details <span class="plus" aria-hidden="true"></span></button>
+              <div class="product-card-actions">
+                <p class="product-price">₹35,999</p>
+                <button class="text-button" type="button" data-product="washing-machine">View details <span class="plus" aria-hidden="true"></span></button>
+              </div>
             </div>
           </article>
           <article class="product-card" data-category="home">
@@ -122,11 +137,14 @@
               <p class="category">Home appliances</p>
               <h3>Refrigerators</h3>
               <p>Consider storage capacity and layouts that fit your kitchen.</p>
-              <button class="text-button" type="button" data-product="fridge">View details <span class="plus" aria-hidden="true"></span></button>
+              <div class="product-card-actions">
+                <p class="product-price">₹74,999</p>
+                <button class="text-button" type="button" data-product="fridge">View details <span class="plus" aria-hidden="true"></span></button>
+              </div>
             </div>
           </article>
         </div>
-        <p class="catalog-note">Images illustrate product categories. Ask the shop about current models, prices and availability.</p>
+        <p class="catalog-note">Images illustrate product categories. Confirm model details, current prices and availability on WhatsApp.</p>
       </div>
     </section>
 
@@ -159,9 +177,12 @@
         <div>
           <p class="eyebrow"><span class="eyebrow-line" aria-hidden="true"></span> PRODUCT ENQUIRIES</p>
           <h2 id="enquiry-title">What are you looking for?</h2>
-          <p>Prepare a message about models, prices or availability to share with the shop.</p>
+          <p>Ask us about models, prices and availability on WhatsApp at <strong class="contact-number">+91 7058559902</strong>.</p>
         </div>
-        <button class="button button-primary" type="button" id="open-enquiry">Prepare an enquiry</button>
+        <div class="enquiry-actions">
+          <a class="button button-primary" href="https://wa.me/917058559902?text=Hello%20Gajanan%20Aqua%20and%20Home%20Appliances%2C%20could%20you%20share%20available%20models%20and%20current%20prices%3F" target="_blank" rel="noopener noreferrer">Chat on WhatsApp</a>
+          <button class="button button-ghost" type="button" id="open-enquiry">Write an enquiry</button>
+        </div>
       </div>
     </section>
   </main>
@@ -182,22 +203,23 @@
       <button class="dialog-close" type="button" data-close aria-label="Close product details">×</button>
       <p class="category" id="product-dialog-category"></p>
       <h2 id="product-dialog-title"></h2>
-      <p id="product-dialog-description"></p>
+      <p class="product-price" id="product-dialog-price"></p>
+      <p class="dialog-description" id="product-dialog-description"></p>
       <h3>What to ask about</h3>
       <ul class="detail-list" id="product-dialog-list"></ul>
-      <button class="button button-dark" id="product-enquiry" type="button">Prepare an enquiry</button>
+      <button class="button button-dark" id="product-enquiry" type="button">Enquire on WhatsApp</button>
     </div>
   </dialog>
 
   <dialog id="enquiry-dialog" aria-labelledby="enquiry-dialog-title">
     <div class="dialog-content">
       <button class="dialog-close" type="button" data-close aria-label="Close enquiry">×</button>
-      <h2 id="enquiry-dialog-title">Prepare an enquiry</h2>
-      <p class="dialog-description">Shop contact details are pending. Copy your message to share it when you have a way to contact the shop.</p>
-      <form id="enquiry-form">
+      <h2 id="enquiry-dialog-title">WhatsApp enquiry</h2>
+      <p class="dialog-description">Choose a product and add a question. WhatsApp will open with your message ready to send.</p>
+      <form id="enquiry-form" action="https://wa.me/917058559902" method="get" target="_blank" rel="noopener noreferrer">
         <label for="enquiry-product">Product</label>
         <div class="select-wrap">
-          <select id="enquiry-product" name="product">
+          <select id="enquiry-product">
             <option value="">General enquiry</option>
             <option value="ro">RO water purifiers</option>
             <option value="uv">UV and UF purifiers</option>
@@ -208,13 +230,10 @@
           </select>
         </div>
         <label for="enquiry-question">Your question <span class="optional">(optional)</span></label>
-        <textarea id="enquiry-question" name="question" rows="3" maxlength="500" placeholder="For example, what models are available and what do they cost?"></textarea>
+        <textarea id="enquiry-question" rows="3" maxlength="500" placeholder="For example, what models are available and what do they cost?"></textarea>
         <label for="enquiry-preview">Message to share</label>
-        <textarea id="enquiry-preview" rows="3" readonly></textarea>
-        <div class="copy-row">
-          <button class="button button-dark" type="submit">Copy enquiry</button>
-          <span id="copy-status" role="status"></span>
-        </div>
+        <textarea id="enquiry-preview" name="text" rows="3" readonly></textarea>
+        <button class="button button-dark enquiry-submit" type="submit">Open WhatsApp</button>
       </form>
     </div>
   </dialog>

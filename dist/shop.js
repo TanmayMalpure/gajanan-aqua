@@ -111,6 +111,7 @@ filterButtons.forEach((button) => {
 const productDialog = document.querySelector("#product-dialog");
 const productTitle = document.querySelector("#product-dialog-title");
 const productCategory = document.querySelector("#product-dialog-category");
+const productPrice = document.querySelector("#product-dialog-price");
 const productDescription = document.querySelector("#product-dialog-description");
 const productQuestions = document.querySelector("#product-dialog-list");
 const productEnquiry = document.querySelector("#product-enquiry");
@@ -118,11 +119,14 @@ const productEnquiry = document.querySelector("#product-enquiry");
 document.querySelectorAll("[data-product]").forEach((button) => {
   const productId = button.dataset.product;
   const product = products[productId];
+  const cardPrice = button.closest(".product-card").querySelector(".product-price");
   button.setAttribute("aria-label", `View details for ${product.name}`);
 
   button.addEventListener("click", () => {
     productTitle.textContent = product.name;
     productCategory.textContent = product.category;
+    productPrice.textContent = cardPrice.textContent;
+    productPrice.classList.toggle("price-on-request", cardPrice.classList.contains("price-on-request"));
     productDescription.textContent = product.description;
     productQuestions.replaceChildren(...product.questions.map((question) => {
       const item = document.createElement("li");
@@ -140,14 +144,12 @@ const form = document.querySelector("#enquiry-form");
 const categorySelect = document.querySelector("#enquiry-product");
 const questionInput = document.querySelector("#enquiry-question");
 const messagePreview = document.querySelector("#enquiry-preview");
-const copyStatus = document.querySelector("#copy-status");
 
 function updatePreview() {
   const product = products[categorySelect.value];
   const item = product ? product.name.toLowerCase() : "your products";
   const question = questionInput.value.trim() || "Could you share available models and current prices?";
   messagePreview.value = `Hello Gajanan Aqua and Home Appliances, I’m interested in ${item}. ${question}`;
-  copyStatus.textContent = "";
 }
 
 function openEnquiry(productId = "") {
@@ -162,18 +164,6 @@ productEnquiry.addEventListener("click", () => {
   openEnquiry(productEnquiry.dataset.selection);
 });
 form.addEventListener("input", updatePreview);
-
-form.addEventListener("submit", async (event) => {
-  event.preventDefault();
-  try {
-    await navigator.clipboard.writeText(messagePreview.value);
-    copyStatus.textContent = "Enquiry copied.";
-  } catch {
-    messagePreview.focus();
-    messagePreview.select();
-    copyStatus.textContent = "Message selected. Use your device’s copy command.";
-  }
-});
 
 document.querySelectorAll("[data-close]").forEach((button) => {
   button.addEventListener("click", () => button.closest("dialog").close());
