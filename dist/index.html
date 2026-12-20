@@ -14,6 +14,10 @@
   <link rel="icon" href="assets/favicon.png" type="image/png">
   <link rel="preload" href="assets/outfit.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="styles.css">
+  <style>
+    @media (min-width: 48rem) { .departments { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+    @media (min-width: 82rem) { .departments { grid-template-columns: repeat(6, minmax(0, 1fr)); } }
+  </style>
   <script src="shop.js" defer></script>
 </head>
 <body id="top">
@@ -77,6 +81,9 @@
             <img src="assets/electric-geyser.webp" alt="" width="576" height="352" loading="lazy">
             <span><strong>Water heating</strong><small>Geysers and boilers</small></span>
           </button>
+          <button class="department" type="button" data-filter="storage" aria-pressed="false">
+            <span><strong>Water storage</strong><small>Storage barrels</small></span>
+          </button>
           <button class="department" type="button" data-filter="cooking" aria-pressed="false">
             <img src="assets/gas-3.webp" alt="" width="576" height="352" loading="lazy">
             <span><strong>Cooking</strong><small>Cooktops and kitchen appliances</small></span>
@@ -91,7 +98,7 @@
           </button>
         </div>
         <div class="catalog-toolbar" hidden>
-          <p id="filter-status" role="status">24 products</p>
+          <p id="filter-status" role="status">25 products</p>
           <button class="reset-filters" type="button" hidden>Show all products</button>
         </div>
         <div class="product-grid" id="product-grid">
@@ -342,7 +349,7 @@
               </ul>
             </template>
           </article>
-          <article class="product-card" data-product="water-boiler" data-category="heating" data-keywords="20 litre 20 liter 20liter 20litre 20l 20 l water baller boiler urn hot water dispenser commercial kettle">
+          <article class="product-card" data-product="water-boiler" data-category="heating" data-keywords="20 litre 20 liter 20liter 20litre 20l 20 l boiler urn hot water dispenser commercial kettle">
             <div class="product-image"><img src="assets/water-boiler.webp" alt="Stainless-steel hot water urn with a tap" width="576" height="352" loading="lazy"></div>
             <div class="product-info">
               <p class="category">Water heating</p>
@@ -358,6 +365,30 @@
                 <li>What power and heating controls does this model use?</li>
                 <li>Does it have a keep-warm setting?</li>
                 <li>How is the urn cleaned and descaled?</li>
+              </ul>
+            </template>
+          </article>
+          <article class="product-card" data-product="water-barrel-20l" data-category="storage" data-keywords="20 litre 20 liter 20liter 20litre 20l 20 l water barrel water baller drum container">
+            <div class="product-image">
+              <svg viewBox="0 0 576 352" width="100%" height="100%" aria-hidden="true" focusable="false">
+                <rect x="220" y="81" width="136" height="193" rx="30" fill="#d3ebe6" stroke="#245750" stroke-width="7"/>
+                <path d="M221 122h134M221 235h134" fill="none" stroke="#245750" stroke-width="7"/>
+                <text x="288" y="193" text-anchor="middle" font-family="sans-serif" font-size="35" font-weight="700" fill="#245750">20 L</text>
+              </svg>
+            </div>
+            <div class="product-info">
+              <p class="category">Water storage</p>
+              <h3>20-litre water storage barrel</h3>
+              <p class="product-description">A 20-litre barrel for storing water.</p>
+              <div class="product-card-actions">
+                <p class="product-price price-on-request">Price on enquiry</p>
+                <button class="text-button" type="button" aria-label="View details for the 20-litre water storage barrel" data-details hidden>View details <span class="plus" aria-hidden="true"></span></button>
+              </div>
+            </div>
+            <template>
+              <ul class="detail-list">
+                <li>Which models are available?</li>
+                <li>What are the dimensions and current price?</li>
               </ul>
             </template>
           </article>
